@@ -1,23 +1,26 @@
-ZAN! ORÇAMENTOS — PACOTE 4.0
-
-Conteúdo: app.html, sw.js, index.html, manifest.json e ícones.
+ZAN! ORÇAMENTOS — PACOTE 4.1 (CORREÇÃO E CONSOLIDAÇÃO)
 
 PUBLICAÇÃO
 1. No GitHub, abra o repositório zaniol-hub/orcafacil, branch main.
-2. Na raiz do repositório, substitua app.html e sw.js pelos arquivos deste pacote.
-3. Não apague nem substitua os dados do navegador. Os orçamentos continuam no armazenamento local.
-4. Abra https://zaniol-hub.github.io/orcafacil/app.html?v=4 para conferir a versão nova.
+2. Na raiz, substitua app.html e sw.js pelos arquivos deste pacote.
+3. Não apague nem substitua os dados do navegador.
+4. Abra https://zaniol-hub.github.io/orcafacil/app.html?v=4.1
 
-NOVIDADES 4.0
-- Acompanhamento de propostas enviadas.
-- Avisos de validade próxima e validade vencida.
-- Atalho para cobrar retorno pelo WhatsApp em orçamentos enviados.
-- Histórico de alterações de status em cada orçamento (registrado a partir desta versão).
-- Exportação da carteira de clientes em CSV.
-- Mantidos relatórios, exportação de orçamentos, clientes, backup e restauração.
+O QUE FOI AJUSTADO
+- Painel “Acompanhamento de propostas” reposicionado logo após a lista de orçamentos, com destaque visual.
+- Contadores de enviados, validade nos próximos 7 dias e vencidos.
+- Atalho “Cobrar retorno” pelo WhatsApp para orçamentos enviados.
+- Histórico de mudanças de status nos orçamentos.
+- Exportação CSV da carteira de clientes.
+- Relatório mensal e exportação de orçamentos preservados.
+- Cache do PWA atualizado para 4.1.
 
-IMPORTANTE
-- Não há servidor, banco de dados ou serviço pago.
-- Os dados permanecem no navegador/dispositivo.
-- O histórico de status começa a ser registrado a partir das alterações feitas na versão 4.0; não é possível reconstruir alterações antigas.
-- Testar em navegador antes de considerar a versão validada.
+REGRAS DOS DADOS
+- Os dados continuam locais no navegador; não há servidor ou serviço pago.
+- Não são inventadas datas para orçamentos antigos.
+- O histórico de status só registra alterações feitas a partir da versão que contém esse recurso.
+
+VALIDAÇÃO
+- Sintaxe JavaScript verificada com Node.js.
+- Estrutura e presença dos componentes conferidas no HTML.
+- O funcionamento visual completo ainda deve ser confirmado no navegador após a publicação.
