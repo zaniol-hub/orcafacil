@@ -1,23 +1,27 @@
-ZAN! ORÇAMENTOS 7.0
+ZAN! ORÇAMENTOS 8.0
 
-Antes de publicar, baixe um backup JSON da versão 6.0.
-Substitua na raiz do repositório GitHub Pages:
-- app.html
-- sw.js
-- index.html
-- manifest.json
-- icons/ (arquivos da pasta)
+Esta versão reorganiza a interface em módulos com navegação lateral:
+- Visão geral
+- Orçamentos
+- Clientes e CRM
+- Financeiro
+- Produtos e estoque
+- Agenda
+- Relatórios
+- Configurações
 
-Depois abra: https://zaniol-hub.github.io/orcafacil/app.html?v=7.0
+O perfil da empresa e as opções de backup ficam em Configurações.
+A criação e o histórico de orçamentos ficam em Orçamentos.
 
-INTEGRAÇÕES:
-- Ao converter orçamento aprovado em venda, o sistema procura itens cujo campo descrição coincide exatamente com o nome de um produto do estoque.
-- Havendo correspondência, verifica saldo e pede confirmação antes de baixar a quantidade vendida.
-- O CRM atualiza ou cria o cadastro do cliente como Cliente ativo.
-- É criada uma tarefa de pós-venda para sete dias depois.
-- O painel executivo mostra estoque baixo, compromissos futuros, clientes CRM e vendas com baixa de estoque.
+ANTES DE PUBLICAR:
+1. Baixe um backup JSON dentro da versão atual.
+2. Preserve os dados locais do navegador. Não limpe o armazenamento nem desinstale o PWA.
+3. Substitua na raiz do repositório GitHub Pages os arquivos app.html, sw.js, index.html, manifest.json e a pasta icons.
+4. Depois da publicação, abra https://zaniol-hub.github.io/orcafacil/app.html?v=8.0 para evitar cache antigo.
 
-OBSERVAÇÕES:
-- Não há sincronização entre dispositivos nem servidor.
-- Estoque só baixa em correspondência exata de nomes; itens sem correspondência não alteram estoque.
-- A versão 7.0 preserva as chaves locais existentes e amplia os dados de backup.
+IMPORTANTE:
+- Os dados continuam armazenados localmente no navegador deste dispositivo.
+- Não há sincronização entre dispositivos nem banco de dados na nuvem.
+- Esta versão preserva as chaves de armazenamento existentes.
+- A lógica dos módulos foi mantida; a principal mudança é a organização da interface.
+- A validação realizada inclui verificação de sintaxe JavaScript e estrutura de IDs. A interação visual completa em navegador real ainda precisa ser confirmada.

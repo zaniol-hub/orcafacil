@@ -205,7 +205,10 @@
  views.reports=section('reports','Relatórios','Acompanhe resultados e exporte informações.');
  views.settings=section('settings','Configurações','Personalize sua empresa e mantenha seus dados protegidos.');
  // Move existing functional blocks intact, preserving IDs and event bindings.
- mainForm.forEach(n=>views.quotes.append(n));
+ // Company identity belongs in Settings; the quote form keeps only client and line items.
+ const profileSection=direct.find(n=>n.classList?.contains('section') && n.querySelector('#biz'));
+ if(profileSection)views.settings.append(profileSection);
+ mainForm.filter(n=>n!==profileSection).forEach(n=>views.quotes.append(n));
  if(quoteActions)views.quotes.append(quoteActions); if(quoteHint)views.quotes.append(quoteHint); if(saved)views.quotes.append(saved); if(follow)views.quotes.append(follow);
  if(preview){preview.style.display='none';views.quotes.append(preview);preview.style.display='';}
  if(dash)views.dashboard.append(dash);
@@ -216,6 +219,12 @@
  if(report)views.reports.append(report);
  // Remaining profile controls are already part of quote creation; backup lives in settings.
  const backupArea=views.quotes.querySelector('#backup')?.closest('.actions');
+ if(profileSection){
+   const settingsIntro=document.createElement('div');
+   settingsIntro.className='view-heading';
+   settingsIntro.innerHTML='<div><h2>Perfil da empresa</h2><p>Dados e identidade que aparecem nos seus orçamentos.</p></div>';
+   views.settings.prepend(settingsIntro);
+ }
  if(backupArea)views.settings.append(backupArea);
  const labelMap={dashboard:'Visão geral',quotes:'Orçamentos',clients:'Clientes e CRM',finance:'Financeiro',products:'Produtos e estoque',agenda:'Agenda',reports:'Relatórios',settings:'Configurações'};
  function activate(key){Object.entries(views).forEach(([k,v])=>v.classList.toggle('active',k===key));document.querySelectorAll('.navitem').forEach(b=>b.classList.toggle('active',b.dataset.view===key));const l=document.getElementById('currentViewLabel');if(l)l.textContent=labelMap[key]||'ZAN!';document.getElementById('sidebar')?.classList.remove('open');}
