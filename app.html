@@ -54,9 +54,37 @@
 .v6-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .v6-tag{font-size:11px;border-radius:20px;padding:3px 8px;background:#e8f1ff;color:#174ea6}
 @media(max-width:650px){.v6-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v6-form{grid-template-columns:1fr}.v6-row{align-items:flex-start;flex-direction:column}.v6-actions{justify-content:flex-start}}
+
+/* ZAN! 8.0 — navegação modular */
+.appframe{display:grid;grid-template-columns:248px minmax(0,1fr);gap:24px;align-items:start}
+.sidebar{background:#081a35;color:#eaf2ff;border-radius:20px;padding:22px 14px;min-height:calc(100vh - 44px);position:sticky;top:22px;display:flex;flex-direction:column;box-shadow:0 14px 36px #07172f18}
+.sidebrand{display:flex;align-items:center;gap:11px;padding:3px 10px 24px}.sidebrand .brandmark{width:42px;height:42px;flex:none}.sidebrand b{display:block;font-size:20px;letter-spacing:.4px}.sidebrand small{display:block;color:#8ea6c7;font-size:9px;letter-spacing:1.4px;margin-top:1px}
+.navlabel{font-size:9px;font-weight:800;letter-spacing:1.5px;color:#7790b4;padding:8px 12px 10px}.sidenav{display:grid;gap:5px}.navitem{border:0;background:transparent;color:#c6d4e8;text-align:left;padding:12px 13px;border-radius:11px;font-weight:650;font-size:13px;display:flex;align-items:center;gap:12px;transition:.18s}.navitem span{width:20px;text-align:center;font-size:17px;color:#8ca8ce}.navitem:hover{background:#ffffff12;color:#fff}.navitem.active{background:linear-gradient(100deg,#087cf0,#12a4f5);color:white;box-shadow:0 7px 18px #087cf044}.navitem.active span{color:white}.sidefoot{margin-top:auto;padding:22px 10px 4px;color:#7891b4;font-size:10px;line-height:1.5}
+.workspace{min-width:0}.layout{display:block}.layout>.editor,.layout>.preview-panel{width:100%;max-width:none}.layout>.preview-panel{margin-top:16px}.editor{min-width:0}.view-section{display:none}.view-section.active{display:block}.view-section>.panel,.view-section>.v5-box,.view-section>.v6-panel{margin-bottom:16px}.view-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:0 0 16px}.view-heading h2{font-size:23px;margin:0;color:var(--navy)}.view-heading p{margin:3px 0 0;color:var(--muted);font-size:12px}.mobilebar{display:none}.section,.v5-box,.v6-panel,.follow-box,.report-box{border:1px solid #e5ebf3;border-radius:15px;background:#fff;padding:18px;margin:0 0 14px}.editor>h2{display:none}.preview-panel{position:relative;top:auto}.foot{margin-top:22px}
+@media(max-width:850px){.appframe{display:block}.sidebar{position:fixed;z-index:50;left:12px;top:12px;bottom:12px;width:260px;min-height:0;transform:translateX(calc(-100% - 20px));transition:transform .22s ease}.sidebar.open{transform:translateX(0)}.mobilebar{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:0 0 14px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 5px 18px #0b24400b}.mobilebar button{border:0;background:#eef5ff;color:var(--navy);border-radius:8px;padding:7px 10px;font-size:18px}.mobilebar b{font-size:17px;color:var(--navy)}.mobilebar span{margin-left:auto;color:var(--muted);font-size:12px}.shell{padding:12px}.view-heading h2{font-size:20px}}
+@media(min-width:851px){.shell{max-width:1440px;padding:22px 26px}.layout>.editor{max-width:100%}}
+
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="brandmark">Z!</div><div><h1>ZAN! <span style="color:#06b6d4">Orçamentos</span></h1><p>Tecnologia para fazer acontecer.</p></div></div><span class="pill">Versão gratuita</span></header>
+<div class="appframe">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebrand"><div class="brandmark">Z!</div><div><b>ZAN!</b><small>ORÇAMENTOS</small></div></div>
+  <div class="navlabel">MENU PRINCIPAL</div>
+  <nav class="sidenav" aria-label="Navegação principal">
+    <button class="navitem active" data-view="dashboard"><span>◫</span> Visão geral</button>
+    <button class="navitem" data-view="quotes"><span>▤</span> Orçamentos</button>
+    <button class="navitem" data-view="clients"><span>♙</span> Clientes e CRM</button>
+    <button class="navitem" data-view="finance"><span>＄</span> Financeiro</button>
+    <button class="navitem" data-view="products"><span>▦</span> Produtos e estoque</button>
+    <button class="navitem" data-view="agenda"><span>▣</span> Agenda</button>
+    <button class="navitem" data-view="reports"><span>▥</span> Relatórios</button>
+    <button class="navitem" data-view="settings"><span>⚙</span> Configurações</button>
+  </nav>
+  <div class="sidefoot">Tecnologia para fazer acontecer.</div>
+</aside>
+<div class="workspace">
+<div class="mobilebar"><button id="menuToggle" aria-label="Abrir menu">☰</button><b>ZAN!</b><span id="currentViewLabel">Visão geral</span></div>
 <div class="layout">
 <section class="panel editor">
 <h2>Monte seu orçamento</h2>
@@ -154,7 +182,48 @@
 </div>
 </section>
 <section class="panel preview-panel"><div class="preview-head"><h2 style="margin:0">Prévia do orçamento</h2><span class="muted">Atualizada automaticamente</span></div><div class="preview" id="preview"><div class="docbrand"><div style="display:flex;align-items:center;gap:12px"><img class="doclogo" id="pLogo" alt="Logotipo da empresa"><div><h3 id="pBiz">Sua empresa</h3><p id="pContact">Adicione seus dados de contato</p><p id="pAddress"></p></div></div><div class="docno"><b>ORÇAMENTO</b><span id="pNumber">#0001</span><br><span id="pDate"></span></div></div><div class="client"><small>PREPARADO PARA</small><strong id="pClient">Nome do cliente</strong><span class="muted" id="pClientPhone"></span></div><table class="ptable"><thead><tr><th>Descrição</th><th class="right">Qtd.</th><th class="right">Valor unit.</th><th class="right">Total</th></tr></thead><tbody id="pItems"><tr><td colspan="4" class="empty">Adicione produtos ou serviços para visualizar.</td></tr></tbody></table><div class="ptotal"><div><span>Subtotal</span><b id="pSubtotal">R$ 0,00</b></div><div><span>Desconto</span><b id="pDiscount">R$ 0,00</b></div><div class="grand"><span>Total</span><span id="pTotal">R$ 0,00</span></div></div><div class="notes" id="pNotes">Condições e observações aparecerão aqui.</div></div><div class="actions"><button class="btn dark" id="pdf">Imprimir / Salvar PDF</button><button class="btn secondary" id="wa">Enviar pelo WhatsApp</button></div><p class="hint">Para gerar PDF, escolha “Salvar como PDF” na janela de impressão do celular ou computador.</p></section>
-</div><p class="foot">ZAN! Orçamentos · Acesso inicial gratuito · Seus dados permanecem no seu dispositivo</p></main>
+</div></div><p class="foot">ZAN! Orçamentos · Acesso inicial gratuito · Seus dados permanecem no seu dispositivo</p></main>
+<script>
+(function(){
+ const layout=document.querySelector('.layout'), editor=document.querySelector('.editor'), preview=document.querySelector('.preview-panel');
+ if(!layout||!editor)return;
+ const direct=[...editor.children];
+ const firstSection=direct.filter(x=>x.classList.contains('section'));
+ const mainForm=direct.slice(0,4); // title + profile + client + line items
+ const saved=editor.querySelector('.saved'), follow=editor.querySelector('.follow-box'), report=editor.querySelector('.report-box');
+ const quoteActions=[...editor.children].find((n,i)=>i>3&&n.classList?.contains('actions')); const quoteHint=[...editor.children].find((n,i)=>i>3&&n.classList?.contains('hint'));
+ const sales=document.getElementById('salesModule'), catalog=document.getElementById('catalogModule'), dash=document.getElementById('v6Dashboard'), crm=document.getElementById('v6Crm'), agenda=document.getElementById('v6Agenda'), stock=document.getElementById('v6Inventory'), expenses=document.getElementById('v6Expenses'), commission=document.getElementById('v6Commission');
+ const clientDir=editor.querySelector('#clientDirectory')?.closest('.section');
+ function section(key,title,sub){const el=document.createElement('section');el.className='view-section';el.dataset.section=key;el.innerHTML='<div class="view-heading"><div><h2>'+title+'</h2><p>'+sub+'</p></div></div>';editor.append(el);return el}
+ const views={};
+ views.dashboard=section('dashboard','Visão geral','Acompanhe os principais números do seu negócio.');
+ views.quotes=section('quotes','Orçamentos','Crie propostas, acompanhe o andamento e consulte seu histórico.');
+ views.clients=section('clients','Clientes e CRM','Organize seus contatos e acompanhe relacionamentos.');
+ views.finance=section('finance','Financeiro','Controle vendas, recebimentos, despesas e comissões.');
+ views.products=section('products','Produtos e estoque','Gerencie seu catálogo e acompanhe as quantidades disponíveis.');
+ views.agenda=section('agenda','Agenda comercial','Organize retornos e compromissos.');
+ views.reports=section('reports','Relatórios','Acompanhe resultados e exporte informações.');
+ views.settings=section('settings','Configurações','Personalize sua empresa e mantenha seus dados protegidos.');
+ // Move existing functional blocks intact, preserving IDs and event bindings.
+ mainForm.forEach(n=>views.quotes.append(n));
+ if(quoteActions)views.quotes.append(quoteActions); if(quoteHint)views.quotes.append(quoteHint); if(saved)views.quotes.append(saved); if(follow)views.quotes.append(follow);
+ if(preview){preview.style.display='none';views.quotes.append(preview);preview.style.display='';}
+ if(dash)views.dashboard.append(dash);
+ if(crm)views.clients.append(crm); if(clientDir)views.clients.append(clientDir);
+ if(sales)views.finance.append(sales); if(expenses)views.finance.append(expenses); if(commission)views.finance.append(commission);
+ if(catalog)views.products.append(catalog); if(stock)views.products.append(stock);
+ if(agenda)views.agenda.append(agenda);
+ if(report)views.reports.append(report);
+ // Remaining profile controls are already part of quote creation; backup lives in settings.
+ const backupArea=views.quotes.querySelector('#backup')?.closest('.actions');
+ if(backupArea)views.settings.append(backupArea);
+ const labelMap={dashboard:'Visão geral',quotes:'Orçamentos',clients:'Clientes e CRM',finance:'Financeiro',products:'Produtos e estoque',agenda:'Agenda',reports:'Relatórios',settings:'Configurações'};
+ function activate(key){Object.entries(views).forEach(([k,v])=>v.classList.toggle('active',k===key));document.querySelectorAll('.navitem').forEach(b=>b.classList.toggle('active',b.dataset.view===key));const l=document.getElementById('currentViewLabel');if(l)l.textContent=labelMap[key]||'ZAN!';document.getElementById('sidebar')?.classList.remove('open');}
+ document.querySelectorAll('.navitem').forEach(b=>b.addEventListener('click',()=>activate(b.dataset.view)));
+ document.getElementById('menuToggle')?.addEventListener('click',()=>document.getElementById('sidebar')?.classList.toggle('open'));
+ activate('dashboard');
+})();
+</script>
 <script>
 const $=id=>document.getElementById(id);const money=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});let items=[{desc:'',qty:1,price:0}],number=nextNumber();
 function readDocs(){try{return JSON.parse(localStorage.getItem('orcafacil_docs')||'[]')}catch{return []}}
