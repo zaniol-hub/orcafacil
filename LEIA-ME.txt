@@ -1,14 +1,23 @@
-ZAN! ORÇAMENTOS 6.0
+ZAN! ORÇAMENTOS 7.0
 
-PACOTE DE ATUALIZAÇÃO
-Substitua na raiz do repositório GitHub Pages os arquivos e pastas:
+Antes de publicar, baixe um backup JSON da versão 6.0.
+Substitua na raiz do repositório GitHub Pages:
 - app.html
 - sw.js
 - index.html
 - manifest.json
-- icons/ (se solicitado pelo pacote)
+- icons/ (arquivos da pasta)
 
-Antes de atualizar, baixe um backup JSON pela função "Baixar backup" da versão atual.
-Depois da publicação, abra: https://zaniol-hub.github.io/orcafacil/app.html?v=6.0
+Depois abra: https://zaniol-hub.github.io/orcafacil/app.html?v=7.0
 
-Os dados continuam locais neste navegador. A versão 6.0 acrescenta CRM local, agenda, estoque manual, despesas e comissões informativas. O estoque não é baixado automaticamente pelas vendas. O resultado financeiro é estimativo e não substitui contabilidade.
+INTEGRAÇÕES:
+- Ao converter orçamento aprovado em venda, o sistema procura itens cujo campo descrição coincide exatamente com o nome de um produto do estoque.
+- Havendo correspondência, verifica saldo e pede confirmação antes de baixar a quantidade vendida.
+- O CRM atualiza ou cria o cadastro do cliente como Cliente ativo.
+- É criada uma tarefa de pós-venda para sete dias depois.
+- O painel executivo mostra estoque baixo, compromissos futuros, clientes CRM e vendas com baixa de estoque.
+
+OBSERVAÇÕES:
+- Não há sincronização entre dispositivos nem servidor.
+- Estoque só baixa em correspondência exata de nomes; itens sem correspondência não alteram estoque.
+- A versão 7.0 preserva as chaves locais existentes e amplia os dados de backup.
