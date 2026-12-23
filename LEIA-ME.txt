@@ -1,26 +1,9 @@
-ZAN! ORÇAMENTOS — PACOTE 4.1 (CORREÇÃO E CONSOLIDAÇÃO)
+ZAN! ORÇAMENTOS 5.0
 
-PUBLICAÇÃO
-1. No GitHub, abra o repositório zaniol-hub/orcafacil, branch main.
-2. Na raiz, substitua app.html e sw.js pelos arquivos deste pacote.
-3. Não apague nem substitua os dados do navegador.
-4. Abra https://zaniol-hub.github.io/orcafacil/app.html?v=4.1
+Arquivos para publicar na raiz do repositório GitHub Pages: app.html, sw.js, index.html, manifest.json e pasta icons (se presente).
 
-O QUE FOI AJUSTADO
-- Painel “Acompanhamento de propostas” reposicionado logo após a lista de orçamentos, com destaque visual.
-- Contadores de enviados, validade nos próximos 7 dias e vencidos.
-- Atalho “Cobrar retorno” pelo WhatsApp para orçamentos enviados.
-- Histórico de mudanças de status nos orçamentos.
-- Exportação CSV da carteira de clientes.
-- Relatório mensal e exportação de orçamentos preservados.
-- Cache do PWA atualizado para 4.1.
+Esta versão mantém as chaves locais antigas de orçamentos, perfil e logotipo. Os novos dados ficam em zan_products_v5 e zan_sales_v5.
 
-REGRAS DOS DADOS
-- Os dados continuam locais no navegador; não há servidor ou serviço pago.
-- Não são inventadas datas para orçamentos antigos.
-- O histórico de status só registra alterações feitas a partir da versão que contém esse recurso.
+Backup: Baixar backup agora inclui produtos e vendas. Faça um backup antes de publicar. Restaurar backup antigo sem os campos products/sales mantém catálogo e vendas vazios, sem apagar os orçamentos antigos.
 
-VALIDAÇÃO
-- Sintaxe JavaScript verificada com Node.js.
-- Estrutura e presença dos componentes conferidas no HTML.
-- O funcionamento visual completo ainda deve ser confirmado no navegador após a publicação.
+Limitações: dados permanecem apenas neste navegador/dispositivo; não há sincronização em nuvem. Vendas são criadas manualmente a partir de orçamentos aprovados. Recebimentos são lançamentos manuais; não há integração bancária/cartão nem conciliação automática.
