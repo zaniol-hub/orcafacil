@@ -1,5 +1,17 @@
-const CACHE_NAME = 'zan-pwa-v5';
+const CACHE_NAME = 'zan-pwa-v3';
 const APP_FILES = ['./', './index.html', './app.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png'];
-self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES))); self.skipWaiting(); });
-self.addEventListener('activate', event => { event.waitUntil((async () => { const keys=await caches.keys(); await Promise.all(keys.filter(k => (k.startsWith('orcafacil-pwa-') || k.startsWith('zan-pwa-')) && k!==CACHE_NAME).map(k=>caches.delete(k))); await self.clients.claim(); })()); });
-self.addEventListener('fetch', event => { const r=event.request; if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin)return; if(r.mode==='navigate'||r.destination==='document'||new URL(r.url).pathname.endsWith('/app.html')){ event.respondWith((async()=>{try{const res=await fetch(r,{cache:'no-store'});if(res&&res.ok){const c=await caches.open(CACHE_NAME);await c.put(r,res.clone());}return res;}catch(e){return (await caches.match(r))||(await caches.match('./app.html'));}})());return;} event.respondWith((async()=>{const cached=await caches.match(r);if(cached)return cached;const res=await fetch(r);if(res&&res.ok){const c=await caches.open(CACHE_NAME);await c.put(r,res.clone());}return res;})()); });
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));
+  self.skipWaiting();
+});
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))));
+  self.clients.claim();
+});
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
+  event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
+    if (response && response.ok) { const copy = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)); }
+    return response;
+  }).catch(() => caches.match('./app.html'))));
+});
