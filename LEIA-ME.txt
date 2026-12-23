@@ -1,29 +1,23 @@
-ZAN! ORÇAMENTOS — PACOTE 3.0
+ZAN! ORÇAMENTOS — PACOTE 4.0
 
-ARQUIVOS
-- app.html: aplicativo atualizado.
-- sw.js: service worker com cache v4 para forçar a atualização.
-- index.html, manifest.json e icons/: arquivos de apoio do PWA.
+Conteúdo: app.html, sw.js, index.html, manifest.json e ícones.
 
-PUBLICAÇÃO NO GITHUB
-1. Abra o repositório zaniol-hub/orcafacil, branch main, na raiz.
-2. Substitua o arquivo app.html pelo app.html deste pacote.
-3. Substitua o arquivo sw.js pelo sw.js deste pacote.
-4. Não apague nem altere os dados salvos no navegador. Eles ficam no dispositivo, não no GitHub.
-5. Faça o commit das alterações.
-6. Depois da publicação, no computador abra o app e faça Ctrl+Shift+R. No iPhone, feche o app instalado e abra novamente; se continuar com a versão antiga, abra o endereço no Safari e atualize a página. Não desinstale o app nem limpe os dados do site.
+PUBLICAÇÃO
+1. No GitHub, abra o repositório zaniol-hub/orcafacil, branch main.
+2. Na raiz do repositório, substitua app.html e sw.js pelos arquivos deste pacote.
+3. Não apague nem substitua os dados do navegador. Os orçamentos continuam no armazenamento local.
+4. Abra https://zaniol-hub.github.io/orcafacil/app.html?v=4 para conferir a versão nova.
 
-NOVIDADES
-- Data automática de criação para novos orçamentos; registros antigos permanecem sem data inventada.
-- Relatório mensal por data de criação, com contagem de criados, aprovados, recusados e valor aprovado.
-- Exportação CSV de todos os orçamentos.
-- Histórico de orçamentos dentro de cada cliente, com acesso para abrir o orçamento.
-- Data exibida na lista de orçamentos.
-- Registro da última alteração de status e da data de aprovação para novos eventos.
-- Mantidos os identificadores locais existentes para preservar os dados atuais.
+NOVIDADES 4.0
+- Acompanhamento de propostas enviadas.
+- Avisos de validade próxima e validade vencida.
+- Atalho para cobrar retorno pelo WhatsApp em orçamentos enviados.
+- Histórico de alterações de status em cada orçamento (registrado a partir desta versão).
+- Exportação da carteira de clientes em CSV.
+- Mantidos relatórios, exportação de orçamentos, clientes, backup e restauração.
 
-OBSERVAÇÕES
-- Relatórios usam o status atual dos orçamentos criados no mês selecionado; não são um livro de caixa nem representam dinheiro recebido.
-- Orçamentos antigos sem createdAt aparecem como “Sem data registrada” e ficam fora dos totais mensais.
-- O CSV pode ser aberto no Excel ou Google Planilhas.
-- Não há servidor, banco de dados cloud, login ou sincronização entre aparelhos.
+IMPORTANTE
+- Não há servidor, banco de dados ou serviço pago.
+- Os dados permanecem no navegador/dispositivo.
+- O histórico de status começa a ser registrado a partir das alterações feitas na versão 4.0; não é possível reconstruir alterações antigas.
+- Testar em navegador antes de considerar a versão validada.
