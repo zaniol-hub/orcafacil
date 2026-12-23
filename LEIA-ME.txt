@@ -1,9 +1,14 @@
-ZAN! ORÇAMENTOS 5.0
+ZAN! ORÇAMENTOS 6.0
 
-Arquivos para publicar na raiz do repositório GitHub Pages: app.html, sw.js, index.html, manifest.json e pasta icons (se presente).
+PACOTE DE ATUALIZAÇÃO
+Substitua na raiz do repositório GitHub Pages os arquivos e pastas:
+- app.html
+- sw.js
+- index.html
+- manifest.json
+- icons/ (se solicitado pelo pacote)
 
-Esta versão mantém as chaves locais antigas de orçamentos, perfil e logotipo. Os novos dados ficam em zan_products_v5 e zan_sales_v5.
+Antes de atualizar, baixe um backup JSON pela função "Baixar backup" da versão atual.
+Depois da publicação, abra: https://zaniol-hub.github.io/orcafacil/app.html?v=6.0
 
-Backup: Baixar backup agora inclui produtos e vendas. Faça um backup antes de publicar. Restaurar backup antigo sem os campos products/sales mantém catálogo e vendas vazios, sem apagar os orçamentos antigos.
-
-Limitações: dados permanecem apenas neste navegador/dispositivo; não há sincronização em nuvem. Vendas são criadas manualmente a partir de orçamentos aprovados. Recebimentos são lançamentos manuais; não há integração bancária/cartão nem conciliação automática.
+Os dados continuam locais neste navegador. A versão 6.0 acrescenta CRM local, agenda, estoque manual, despesas e comissões informativas. O estoque não é baixado automaticamente pelas vendas. O resultado financeiro é estimativo e não substitui contabilidade.

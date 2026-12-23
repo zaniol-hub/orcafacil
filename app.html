@@ -39,6 +39,21 @@
 .v5-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.v5-card{background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:11px}.v5-card span{display:block;color:var(--muted);font-size:11px}.v5-card b{font-size:17px;color:var(--navy)}.v5-box{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;margin:16px 0}.v5-list{display:flex;flex-direction:column;gap:7px}.v5-row{display:flex;align-items:center;justify-content:space-between;gap:9px;border:1px solid var(--line);border-radius:9px;padding:10px;font-size:12px}.v5-row .saved-meta{flex:1}.v5-actions{display:flex;gap:6px;flex-wrap:wrap}.v5-form{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.v5-form .field{margin:0}.v5-muted{font-size:11px;color:var(--muted)}.v5-positive{color:#15803d}.v5-negative{color:#b91c1c}
 @media(max-width:800px){.v5-grid{grid-template-columns:repeat(2,1fr)}.v5-form{grid-template-columns:1fr 1fr}.v5-row{align-items:flex-start;flex-direction:column}}
 
+
+/* ZAN 6.0 */
+.v6-panel{border:1px solid var(--line,#dce3ec);border-radius:16px;padding:16px;margin:16px 0;background:var(--card,#fff)}
+.v6-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
+.v6-stat{border:1px solid var(--line,#dce3ec);border-radius:12px;padding:11px;background:rgba(120,140,160,.04);min-width:0}
+.v6-stat span{display:block;font-size:12px;color:var(--muted,#667085)}
+.v6-stat b{display:block;font-size:17px;margin-top:5px;overflow-wrap:anywhere}
+.v6-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:end}
+.v6-list{display:grid;gap:8px;margin-top:10px}
+.v6-row{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line,#dce3ec);border-radius:11px;padding:10px}
+.v6-row .meta{display:grid;gap:3px;min-width:0}
+.v6-row .meta small{color:var(--muted,#667085)}
+.v6-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.v6-tag{font-size:11px;border-radius:20px;padding:3px 8px;background:#e8f1ff;color:#174ea6}
+@media(max-width:650px){.v6-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v6-form{grid-template-columns:1fr}.v6-row{align-items:flex-start;flex-direction:column}.v6-actions{justify-content:flex-start}}
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="brandmark">Z!</div><div><h1>ZAN! <span style="color:#06b6d4">Orçamentos</span></h1><p>Tecnologia para fazer acontecer.</p></div></div><span class="pill">Versão gratuita</span></header>
@@ -63,6 +78,71 @@
 <div class="v5-box" id="catalogModule"><div class="items-head"><h2 style="margin:0">Catálogo de produtos e serviços</h2><span class="muted" id="v5ProductCount">0 itens</span></div>
 <div class="v5-form"><div class="field"><label for="v5ProductName">Produto ou serviço</label><input id="v5ProductName" placeholder="Ex.: Consultoria"></div><div class="field"><label for="v5ProductPrice">Preço unitário (R$)</label><input id="v5ProductPrice" type="number" min="0" step="0.01" placeholder="0,00"></div><div class="field"><label for="v5ProductUnit">Unidade</label><select id="v5ProductUnit"><option>un.</option><option>hora</option><option>dia</option><option>mês</option><option>kg</option><option>m²</option><option>serviço</option></select></div></div>
 <div class="actions"><button class="btn primary small" id="v5AddProduct">Cadastrar no catálogo</button></div><p class="hint">Ao digitar um nome cadastrado em um orçamento, o preço será sugerido automaticamente. Você pode ajustar o valor no orçamento.</p><div class="v5-list" id="v5ProductsList"><div class="empty">Cadastre seus primeiros produtos ou serviços.</div></div>
+</div>
+
+<div class="v6-panel" id="v6Dashboard">
+ <div class="items-head"><h2 style="margin:0">Painel executivo 6.0</h2><span class="muted">Visão geral do negócio</span></div>
+ <div class="v6-grid">
+  <div class="v6-stat"><span>Vendas registradas</span><b id="v6DashSales">0</b></div>
+  <div class="v6-stat"><span>Receita recebida</span><b id="v6DashReceived">R$ 0,00</b></div>
+  <div class="v6-stat"><span>Despesas registradas</span><b id="v6DashExpenses">R$ 0,00</b></div>
+  <div class="v6-stat"><span>Resultado estimado</span><b id="v6DashResult">R$ 0,00</b></div>
+ </div>
+ <p class="hint">Resultado estimado = recebimentos registrados menos despesas cadastradas. Não substitui escrituração contábil.</p>
+</div>
+<div class="v6-panel" id="v6Crm">
+ <div class="items-head"><h2 style="margin:0">CRM e relacionamento</h2><span class="muted" id="v6CrmCount">0 registros</span></div>
+ <div class="v6-form">
+  <div class="field"><label for="v6CrmClient">Cliente</label><input id="v6CrmClient" placeholder="Nome do cliente"></div>
+  <div class="field"><label for="v6CrmStage">Etapa</label><select id="v6CrmStage"><option>Lead</option><option>Em negociação</option><option>Cliente ativo</option><option>Inativo</option></select></div>
+  <div class="field"><label for="v6CrmNext">Próxima ação</label><input id="v6CrmNext" type="date"></div>
+  <div class="field" style="grid-column:1/-1"><label for="v6CrmNote">Observações</label><input id="v6CrmNote" placeholder="Preferências, contexto ou próximo passo"></div>
+ </div>
+ <div class="actions"><button class="btn primary small" id="v6CrmAdd">Salvar no CRM</button></div>
+ <div class="v6-list" id="v6CrmList"></div>
+</div>
+<div class="v6-panel" id="v6Agenda">
+ <div class="items-head"><h2 style="margin:0">Agenda comercial</h2><span class="muted">Retornos e compromissos</span></div>
+ <div class="v6-form">
+  <div class="field"><label for="v6AgendaTitle">Compromisso</label><input id="v6AgendaTitle" placeholder="Ex.: Retornar proposta"></div>
+  <div class="field"><label for="v6AgendaClient">Cliente</label><input id="v6AgendaClient" placeholder="Nome (opcional)"></div>
+  <div class="field"><label for="v6AgendaDate">Data</label><input id="v6AgendaDate" type="date"></div>
+ </div>
+ <div class="actions"><button class="btn primary small" id="v6AgendaAdd">Adicionar compromisso</button></div>
+ <div class="v6-list" id="v6AgendaList"></div>
+</div>
+<div class="v6-panel" id="v6Inventory">
+ <div class="items-head"><h2 style="margin:0">Estoque básico</h2><span class="muted" id="v6StockCount">0 itens</span></div>
+ <div class="v6-form">
+  <div class="field"><label for="v6StockName">Produto</label><input id="v6StockName" placeholder="Nome do produto"></div>
+  <div class="field"><label for="v6StockQty">Quantidade atual</label><input id="v6StockQty" type="number" min="0" step="any" placeholder="0"></div>
+  <div class="field"><label for="v6StockMin">Alerta abaixo de</label><input id="v6StockMin" type="number" min="0" step="any" placeholder="2"></div>
+ </div>
+ <div class="actions"><button class="btn primary small" id="v6StockAdd">Cadastrar produto</button></div>
+ <p class="hint">Controle manual nesta versão. A venda não baixa estoque automaticamente, pois é necessário vincular com segurança os itens do catálogo aos produtos estocados.</p>
+ <div class="v6-list" id="v6StockList"></div>
+</div>
+<div class="v6-panel" id="v6Expenses">
+ <div class="items-head"><h2 style="margin:0">Despesas e fluxo de caixa</h2><span class="muted">Controle local</span></div>
+ <div class="v6-form">
+  <div class="field"><label for="v6ExpenseDesc">Descrição</label><input id="v6ExpenseDesc" placeholder="Ex.: aluguel"></div>
+  <div class="field"><label for="v6ExpenseCat">Categoria</label><select id="v6ExpenseCat"><option>Operacional</option><option>Marketing</option><option>Estoque</option><option>Impostos</option><option>Equipe</option><option>Outros</option></select></div>
+  <div class="field"><label for="v6ExpenseValue">Valor (R$)</label><input id="v6ExpenseValue" type="number" min="0.01" step="0.01" placeholder="0,00"></div>
+  <div class="field"><label for="v6ExpenseDate">Data</label><input id="v6ExpenseDate" type="date"></div>
+ </div>
+ <div class="actions"><button class="btn primary small" id="v6ExpenseAdd">Registrar despesa</button></div>
+ <div class="v6-list" id="v6ExpenseList"></div>
+</div>
+<div class="v6-panel" id="v6Commission">
+ <div class="items-head"><h2 style="margin:0">Comissões</h2><span class="muted">Controle por venda</span></div>
+ <div class="v6-form">
+  <div class="field"><label for="v6Seller">Vendedor</label><input id="v6Seller" placeholder="Nome do vendedor"></div>
+  <div class="field"><label for="v6Rate">Comissão (%)</label><input id="v6Rate" type="number" min="0" max="100" step="0.1" placeholder="5"></div>
+  <div class="field"><label for="v6CommissionSale">Venda nº</label><input id="v6CommissionSale" type="number" min="1" placeholder="1"></div>
+ </div>
+ <div class="actions"><button class="btn primary small" id="v6CommissionAdd">Calcular comissão</button></div>
+ <p class="hint">O cálculo é informativo e não representa folha de pagamento ou obrigação trabalhista.</p>
+ <div class="v6-list" id="v6CommissionList"></div>
 </div>
 <div class="section" style="margin-top:20px"><div class="items-head"><h2 style="margin:0">Clientes</h2><span class="muted" id="clientCount">0 clientes</span></div><p class="hint">Clientes identificados automaticamente a partir dos orçamentos salvos.</p><div class="field"><label for="clientDirectorySearch">Pesquisar cliente</label><input id="clientDirectorySearch" type="search" placeholder="Nome do cliente"></div><div class="actions" style="margin:0 0 10px"><button class="btn secondary small" id="clientsExport">Exportar clientes CSV</button></div><div class="saved-list" id="clientDirectory"><div class="empty">Seus clientes aparecerão aqui quando salvar orçamentos.</div></div></div>
 </div>
@@ -264,11 +344,38 @@ $('wa').onclick=()=>{
     : 'https://wa.me/?text='+encodeURIComponent(message);
   window.open(url,'_blank');
 }
-function downloadBackup(filename='orcafacil-backup.json'){const payload={app:'ZAN! Orçamentos',legacyApp:'OrçaFácil',version:7,exportedAt:new Date().toISOString(),profile:readProfile(),logo:logoData,documents:readDocs(),products:v5Read(V5_PRODUCTS_KEY),sales:v5Read(V5_SALES_KEY)};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function downloadBackup(filename='orcafacil-backup.json'){const payload={app:'ZAN! Orçamentos',legacyApp:'OrçaFácil',version:7,exportedAt:new Date().toISOString(),profile:readProfile(),logo:logoData,documents:readDocs(),products:v5Read(V5_PRODUCTS_KEY),sales:v5Read(V5_SALES_KEY),v6:{crm:v6Read('crm'),agenda:v6Read('agenda'),stock:v6Read('stock'),expenses:v6Read('expenses'),commissions:v6Read('commissions')}};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 $('backup').onclick=()=>downloadBackup();
 $('restoreBtn').onclick=()=>$('restoreFile').click();
-$('restoreFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!['OrçaFácil','ZAN! Orçamentos'].includes(data.app)||!Array.isArray(data.documents))throw new Error('Formato inválido');if(!data.documents.every(d=>d&&typeof d==='object'&&Number.isFinite(Number(d.number))&&Array.isArray(d.items)))throw new Error('Orçamentos inválidos');if(!confirm(`O arquivo contém ${data.documents.length} orçamento(s). Para proteger seus dados atuais, o OrçaFácil vai baixar um backup de segurança antes de restaurar. Continuar?`))return;downloadBackup('orcafacil-backup-seguranca-antes-da-restauracao.json');localStorage.setItem('orcafacil_docs',JSON.stringify(data.documents));v5Write(V5_PRODUCTS_KEY,Array.isArray(data.products)?data.products:[]);v5Write(V5_SALES_KEY,Array.isArray(data.sales)?data.sales:[]);localStorage.setItem('orcafacil_profile',JSON.stringify(data.profile&&typeof data.profile==='object'?data.profile:{}));logoData=typeof data.logo==='string'?data.logo:'';if(logoData)localStorage.setItem('orcafacil_logo',logoData);else localStorage.removeItem('orcafacil_logo');loadProfile();number=nextNumber();renderSaved();renderClients();refreshClientSuggestions();renderFollowUp();update();alert('Backup restaurado. Também foi baixada uma cópia de segurança dos dados que estavam neste aparelho.')}catch(err){alert('Não foi possível restaurar esse arquivo. Selecione um backup JSON válido do ZAN! ou da versão anterior OrçaFácil.')}finally{e.target.value=''}};
+$('restoreFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!['OrçaFácil','ZAN! Orçamentos'].includes(data.app)||!Array.isArray(data.documents))throw new Error('Formato inválido');if(!data.documents.every(d=>d&&typeof d==='object'&&Number.isFinite(Number(d.number))&&Array.isArray(d.items)))throw new Error('Orçamentos inválidos');if(!confirm(`O arquivo contém ${data.documents.length} orçamento(s). Para proteger seus dados atuais, o OrçaFácil vai baixar um backup de segurança antes de restaurar. Continuar?`))return;downloadBackup('orcafacil-backup-seguranca-antes-da-restauracao.json');localStorage.setItem('orcafacil_docs',JSON.stringify(data.documents));v5Write(V5_PRODUCTS_KEY,Array.isArray(data.products)?data.products:[]);v5Write(V5_SALES_KEY,Array.isArray(data.sales)?data.sales:[]);if(data.v6&&typeof data.v6==='object'){Object.keys(V6_KEYS).forEach(k=>v6Write(k,Array.isArray(data.v6[k])?data.v6[k]:[]))}else{Object.keys(V6_KEYS).forEach(k=>v6Write(k,[]))}localStorage.setItem('orcafacil_profile',JSON.stringify(data.profile&&typeof data.profile==='object'?data.profile:{}));logoData=typeof data.logo==='string'?data.logo:'';if(logoData)localStorage.setItem('orcafacil_logo',logoData);else localStorage.removeItem('orcafacil_logo');loadProfile();number=nextNumber();renderSaved();renderClients();refreshClientSuggestions();renderFollowUp();update();alert('Backup restaurado. Também foi baixada uma cópia de segurança dos dados que estavam neste aparelho.')}catch(err){alert('Não foi possível restaurar esse arquivo. Selecione um backup JSON válido do ZAN! ou da versão anterior OrçaFácil.')}finally{e.target.value=''}};
 $('logoFile').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;if(file.size>1024*1024){alert('Escolha uma imagem de até 1 MB.');e.target.value='';return}const reader=new FileReader();reader.onload=()=>{logoData=reader.result;try{localStorage.setItem('orcafacil_logo',logoData);$('logoStatus').textContent='Logotipo salvo neste navegador';update()}catch(err){alert('Não foi possível guardar a imagem. Tente um arquivo menor.')}};reader.readAsDataURL(file)});
 $('brandColor').addEventListener('input',()=>{document.documentElement.style.setProperty('--navy',$('brandColor').value);update();saveProfile()});
+
+/* ZAN! 6.0 — módulos locais adicionais */
+const V6_KEYS={crm:'zan_v6_crm',agenda:'zan_v6_agenda',stock:'zan_v6_stock',expenses:'zan_v6_expenses',commissions:'zan_v6_commissions'};
+const v6Read=k=>{try{const v=JSON.parse(localStorage.getItem(V6_KEYS[k])||'[]');return Array.isArray(v)?v:[]}catch{return []}};
+const v6Write=(k,v)=>localStorage.setItem(V6_KEYS[k],JSON.stringify(v));
+const v6Today=()=>new Date().toISOString().slice(0,10);
+const v6Esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function v6Row(container,main,sub,buttons=[]){const r=document.createElement('div');r.className='v6-row';const m=document.createElement('div');m.className='meta';const b=document.createElement('b');b.textContent=main;const sm=document.createElement('small');sm.textContent=sub;m.append(b,sm);const a=document.createElement('div');a.className='v6-actions';buttons.forEach(x=>a.append(x));r.append(m,a);$(container).append(r)}
+function v6Button(label,fn,kind='secondary'){const b=document.createElement('button');b.className='btn '+kind+' small';b.textContent=label;b.onclick=fn;return b}
+function v6Render(){
+ const sales=v5Read(V5_SALES_KEY),received=sales.reduce((n,s)=>n+(s.payments||[]).reduce((a,p)=>a+Number(p.amount||0),0),0),expenses=v6Read('expenses'),expenseTotal=expenses.reduce((a,e)=>a+Number(e.value||0),0);
+ $('v6DashSales').textContent=sales.length;$('v6DashReceived').textContent=money(received);$('v6DashExpenses').textContent=money(expenseTotal);$('v6DashResult').textContent=money(received-expenseTotal);
+ const crm=v6Read('crm');$('v6CrmCount').textContent=crm.length+' registros';$('v6CrmList').innerHTML='';if(!crm.length)$('v6CrmList').innerHTML='<div class="empty">Nenhum relacionamento cadastrado.</div>';
+ crm.slice().reverse().forEach(x=>v6Row('v6CrmList',x.client,x.stage+' · Próxima ação: '+(x.next||'não definida')+(x.note?' · '+x.note:''),[v6Button('Excluir',()=>{if(confirm('Excluir este registro do CRM?')){v6Write('crm',v6Read('crm').filter(y=>y.id!==x.id));v6Render()}},'danger')]));
+ const ag=v6Read('agenda');$('v6AgendaList').innerHTML='';if(!ag.length)$('v6AgendaList').innerHTML='<div class="empty">Nenhum compromisso cadastrado.</div>';ag.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(x=>v6Row('v6AgendaList',x.title,(x.client?x.client+' · ':'')+x.date,[v6Button('Concluir',()=>{v6Write('agenda',v6Read('agenda').filter(y=>y.id!==x.id));v6Render()}),v6Button('Excluir',()=>{v6Write('agenda',v6Read('agenda').filter(y=>y.id!==x.id));v6Render()},'danger')]));
+ const stock=v6Read('stock');$('v6StockCount').textContent=stock.length+' itens';$('v6StockList').innerHTML='';if(!stock.length)$('v6StockList').innerHTML='<div class="empty">Nenhum produto cadastrado no estoque.</div>';stock.forEach(x=>v6Row('v6StockList',x.name,'Quantidade: '+x.qty+' · Alerta: '+x.min+(Number(x.qty)<=Number(x.min)?' · ESTOQUE BAIXO':''),[v6Button('Entrada/saída',()=>{const q=prompt('Nova quantidade disponível:',String(x.qty));if(q===null)return;const n=Number(q);if(!Number.isFinite(n)||n<0){alert('Quantidade inválida.');return}const a=v6Read('stock'),t=a.find(y=>y.id===x.id);t.qty=n;v6Write('stock',a);v6Render()}),v6Button('Excluir',()=>{v6Write('stock',v6Read('stock').filter(y=>y.id!==x.id));v6Render()},'danger')]));
+ $('v6ExpenseList').innerHTML='';if(!expenses.length)$('v6ExpenseList').innerHTML='<div class="empty">Nenhuma despesa registrada.</div>';expenses.slice().reverse().forEach(x=>v6Row('v6ExpenseList',x.desc,money(x.value)+' · '+x.cat+' · '+x.date,[v6Button('Excluir',()=>{v6Write('expenses',v6Read('expenses').filter(y=>y.id!==x.id));v6Render()},'danger')]));
+ const com=v6Read('commissions');$('v6CommissionList').innerHTML='';if(!com.length)$('v6CommissionList').innerHTML='<div class="empty">Nenhuma comissão calculada.</div>';com.slice().reverse().forEach(x=>v6Row('v6CommissionList',x.seller,'Venda #'+x.sale+' · '+x.rate+'% · Base '+money(x.base)+' · Comissão '+money(x.amount),[v6Button('Excluir',()=>{v6Write('commissions',v6Read('commissions').filter(y=>y.id!==x.id));v6Render()},'danger')]));
+}
+function v6Add(kind,obj){const a=v6Read(kind);a.push({id:v5Id(),...obj,createdAt:new Date().toISOString()});v6Write(kind,a);v6Render()}
+$('v6CrmAdd').onclick=()=>{const client=$('v6CrmClient').value.trim();if(!client){alert('Informe o cliente.');return}v6Add('crm',{client,stage:$('v6CrmStage').value,next:$('v6CrmNext').value,note:$('v6CrmNote').value.trim()});$('v6CrmClient').value='';$('v6CrmNext').value='';$('v6CrmNote').value=''};
+$('v6AgendaAdd').onclick=()=>{const title=$('v6AgendaTitle').value.trim(),date=$('v6AgendaDate').value;if(!title||!date){alert('Informe o compromisso e a data.');return}v6Add('agenda',{title,client:$('v6AgendaClient').value.trim(),date});$('v6AgendaTitle').value='';$('v6AgendaClient').value='';$('v6AgendaDate').value=''};
+$('v6StockAdd').onclick=()=>{const name=$('v6StockName').value.trim(),qty=Number($('v6StockQty').value),min=Number($('v6StockMin').value||0);if(!name||!Number.isFinite(qty)||qty<0||!Number.isFinite(min)||min<0){alert('Informe produto e quantidades válidas.');return}if(v6Read('stock').some(x=>x.name.toLowerCase()===name.toLowerCase())){alert('Este produto já está no estoque.');return}v6Add('stock',{name,qty,min});$('v6StockName').value='';$('v6StockQty').value='';$('v6StockMin').value=''};
+$('v6ExpenseAdd').onclick=()=>{const desc=$('v6ExpenseDesc').value.trim(),value=Number($('v6ExpenseValue').value),date=$('v6ExpenseDate').value;if(!desc||!Number.isFinite(value)||value<=0||!date){alert('Informe descrição, valor e data válidos.');return}v6Add('expenses',{desc,value,cat:$('v6ExpenseCat').value,date});$('v6ExpenseDesc').value='';$('v6ExpenseValue').value='';$('v6ExpenseDate').value=''};
+$('v6CommissionAdd').onclick=()=>{const seller=$('v6Seller').value.trim(),rate=Number($('v6Rate').value),saleNo=Number($('v6CommissionSale').value),sale=v5Read(V5_SALES_KEY).find(s=>Number(s.docNumber)===saleNo);if(!seller||!Number.isFinite(rate)||rate<0||rate>100||!sale){alert('Informe vendedor, percentual entre 0 e 100 e um número de venda existente.');return}const amount=Number(sale.total)*rate/100;v6Add('commissions',{seller,rate,sale:saleNo,base:Number(sale.total),amount});$('v6Seller').value='';$('v6Rate').value='';$('v6CommissionSale').value=''};
+$('v6AgendaDate').value=v6Today();$('v6ExpenseDate').value=v6Today();v6Render();
+
 loadProfile();renderInputs();update();renderSaved();renderClients();refreshClientSuggestions();renderReport();renderFollowUp();v5RenderCatalog();v5RenderFinance();
 </script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.log('PWA indisponível:',err)));}</script></body></html>
